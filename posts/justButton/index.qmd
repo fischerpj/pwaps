@@ -1,0 +1,45 @@
+---
+title: "justButton"
+author: "PjF"
+date: "2026-10-04"
+categories: [code]
+image: "image.jpg"
+format: html
+css: custom.css
+---
+
+### Standard Primary Button OJS.CSS
+
+```{ojs}
+viewof btnPrimary = Inputs.button(html`<span class="btn btn-primary">Primary Action</span>`)
+```
+
+### HTML-Button ugly
+
+```{=html}
+<button type="button">Click Me</button>
+```
+
+### Bootstrap-Button hover
+
+```{=html}
+<button type="button" class="btn btn-success">
+  Primary Button
+</button>
+```
+
+### CSS-Button adhoc
+
+```{=html}
+<button type="button" style="background-color: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">
+  Styled Native Button
+</button>
+
+```
+
+### OJS-Button default
+
+```{ojs}
+// 1. Create the button
+viewof clickCount = Inputs.button("Click Me")
+```

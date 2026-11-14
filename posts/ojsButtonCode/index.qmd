@@ -1,0 +1,101 @@
+---
+title: "ojsButtonCode"
+subtitle: "as html"
+author: "PjF"
+date: "2026-10-04"
+categories: [code]
+image: "image.jpg"
+---
+
+> Make a native OJS button and capture the generated html code
+
+rstudio@f359f0c4de94:~/projects/pwaps$ find / -name "cosmo.scss" 2> /dev/null
+/usr/lib/rstudio-server/bin/quarto/share/formats/html/bootstrap/themes/cosmo.scss
+/opt/quarto/share/formats/html/bootstrap/themes/cosmo.scss
+
+<hr>
+
+```{ojs}
+//| echo: true
+nope_just = 0 ; // do nothing
+
+// Cell 1: Create the reactive button instance
+viewof myBtnOjs = (() => {
+  const btn = Inputs.button("Just", {
+    value: null,
+    reduce: () => Date.now()
+  });
+
+btn.querySelector("button").className = "btn btn-primary"; // make it Bootstrap
+
+  return btn;
+})()
+
+// Cell 2: Reactive consumer cell (automatically updates on click)
+html`Button has been clicked <b>${myBtnOjs}</b> times.`
+
+
+
+
+```
+
+<hr>
+
+```{ojs}
+//| echo: true
+nope = 0 ; // do nothing
+
+// Cell 1: Create the reactive button instance
+viewof myBtn = (() => {
+  const btn = Inputs.button("Refresh", {
+    value: null,
+    reduce: () => Date.now()
+  });
+
+  btn.querySelector("button").className = "btn btn-primary"; // make it Bootstrap
+  return btn;
+})()
+
+// RESTYLE OJS viewof buttons
+restyle = {
+  const AS = viewof myBtn.querySelector('button.btn.btn-quarto'); // select button
+ 
+  if (AS) {
+    queueMicrotask(() => AS.classList.remove("btn-quarto"));  // Remove Quarto styling
+  }
+};
+
+// Cell 2: Reactive consumer cell (automatically updates on click)
+html`Button has been clicked <b>${myBtn}</b> times.`
+
+```
+
+<hr>
+
+```{ojs}
+// cell 3
+
+myAudit = (() => {
+const ASbtn = viewof myBtn.querySelector('button.btn.btn-quarto'); // select button
+
+if (ASbtn) {
+  const computed = window.getComputedStyle(ASbtn);
+  console.table({
+    'Background Color': computed.backgroundColor,
+    'Text Color': computed.color,
+    'Border Color': computed.borderColor,
+    'Font Size': computed.fontSize,
+    'Padding': computed.padding
+  });
+} else {
+  console.warn('No element with class .btn.btn-quarto found in the current DOM.');
+}
+})();
+```
+
+```
+<div class="ojs-in-a-box-waiting-for-module-import observablehq">
+<form class="oi-3a86ea">
+<button class="btn btn-primary">Refresh</button>
+</form></div>
+```

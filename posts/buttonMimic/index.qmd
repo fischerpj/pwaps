@@ -1,0 +1,86 @@
+---
+title: "ojsButtonMimicJS"
+subtitle: "as JS"
+author: "PjF"
+date: "2026-10-04"
+categories: [code]
+image: "image.jpg"
+---
+
+<hr>
+
+adjust btn-primary colors
+
+```{ojs}
+//| echo: true
+nope = 0 ; // do nothing
+
+// Cell 1: Create the reactive button instance
+viewof myBtn = (() => {
+  const btn = Inputs.button("Refresh", {
+    value: null,
+    reduce: () => Date.now()
+  });
+
+  btn.querySelector("button").className = "btn btn-primary"; // make it Bootstrap
+  return btn;
+})()
+
+// RESTYLE OJS viewof buttons
+restyle_legacy = {
+  const AS = viewof myBtn.querySelector('button.btn.btn-quarto'); // select button
+ 
+  if (AS) {
+    queueMicrotask(() => AS.classList.remove("btn-quarto"));  // Remove Quarto styling
+  }
+};
+
+// Cell 2: Reactive consumer cell (automatically updates on click)
+html`Button has been clicked <b>${myBtn}</b> times.`
+
+```
+
+```{ojs}
+//| output: true
+
+// 1. CELL of instanciation of OJS-like contract object
+viewof myCleanCounter = {
+  // 1. Create the UI using html`` inside a <form> wrapper
+  const form = html`
+    <form style="padding: 1rem; border: 1px solid #ccc; border-radius: 6px; display: inline-block;">
+      <p style="margin: 0 0 0.5rem 0;">
+        Current Count: <output name="output" style="font-weight: bold;">0</output>
+      </p>
+      <button name="button" type="button" class="btn btn-primary">Increment</button>
+    </form>
+  `;
+  
+//  form.querySelector("button").className = "btn btn-primary"; // make it Bootstrap
+
+
+  // 2. Set the initial OJS reactive contract value
+  form.value = 0;
+
+  // 4. Handle click logic & trigger OJS reactivity
+  form.button.onclick = (e) => {
+    e.preventDefault();
+    form.value += 1;
+    form.output.value = form.value;
+    form.dispatchEvent(new CustomEvent("input")); // Notify OJS runtime
+  };
+  
+  return form;
+}
+
+// 2. CELL of RESTYLING OJS viewof buttons by stripping .btn-quarto
+// Queue a microtask to strip unwanted Quarto/Bootstrap injected classes
+restyle = {
+  const AS = viewof myCleanCounter.querySelector('button.btn.btn-quarto'); // select button
+ 
+  if (AS) {
+    queueMicrotask(() => AS.classList.remove("btn-quarto"));  // Remove overriding Quarto styling
+  }
+};
+```
+
+

@@ -3,6 +3,14 @@
     "listing": "/index.html",
     "items": [
       "/posts/post-with-code/index.html",
+      "/posts/ojsButton/index.html",
+      "/posts/allButtons/index.html",
+      "/posts/ojsButtonCode/index.html",
+      "/posts/justButton/index.html",
+      "/posts/bsButton/index.html",
+      "/posts/test/index.html",
+      "/posts/buttonMimic/index.html",
+      "/posts/ojsButtonCompare/index.html",
       "/posts/welcome/index.html"
     ]
   }

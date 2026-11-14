@@ -78,9 +78,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-date','listing-title','listing-author','listing-image','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-date','listing-title','listing-author','listing-subtitle','listing-image','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
       
-      searchColumns: ["listing-date","listing-title","listing-author","listing-image","listing-description","listing-categories"],
+      searchColumns: ["listing-date","listing-title","listing-author","listing-subtitle","listing-image","listing-description","listing-categories"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -191,7 +191,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         
-    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(2)</span></div><div class="category" data-category="YW5hbHlzaXM=">analysis <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Y29kZQ==">code <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bmV3cw==">news <span class="quarto-category-count">(2)</span></div></div></div>
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(10)</span></div><div class="category" data-category="YW5hbHlzaXM=">analysis <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Y29kZQ==">code <span class="quarto-category-count">(9)</span></div><div class="category" data-category="bmV3cw==">news <span class="quarto-category-count">(3)</span></div></div></div>
 <!-- main -->
 <main class="content quarto-banner-title-block column-page-left" id="quarto-document-content">
 
@@ -205,7 +205,7 @@ window.Quarto = {
 
 <div class="quarto-listing quarto-listing-container-default" id="listing-listing">
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="bmV3cyUyQ2NvZGUlMkNhbmFseXNpcw==" data-listing-date-sort="1791072000000" data-listing-file-modified-sort="1791121468749" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="7">
+<div class="quarto-post image-right" data-index="0" data-categories="bmV3cyUyQ2NvZGUlMkNhbmFseXNpcw==" data-listing-date-sort="1791072000000" data-listing-file-modified-sort="1792857829037" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="45">
 <div class="thumbnail">
 <p><a href="./posts/post-with-code/index.html" class="no-external"></a></p><a href="./posts/post-with-code/index.html" class="no-external">
 <p><img loading="lazy" src="./posts/post-with-code/image.jpg" class="thumbnail-image"></p>
@@ -230,7 +230,7 @@ analysis
 </div>
 </div>
 <div class="listing-description">
-<a href="./posts/post-with-code/index.html" class="no-external">This is a post with executable code.</a>
+<a href="./posts/post-with-code/index.html" class="no-external">Triple backticks (```) are Markdown’s way of saying: “Everything between these markers is code. Show it literally, don’t interpret it.”</a>
 </div>
 </div>
 <div class="metadata">
@@ -244,7 +244,310 @@ Harlow Malloc
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-categories="bmV3cw==" data-listing-date-sort="1790812800000" data-listing-file-modified-sort="1791121468749" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="32">
+<div class="quarto-post image-right" data-index="1" data-categories="Y29kZQ==" data-listing-date-sort="1791072000000" data-listing-file-modified-sort="1791567423998" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="110">
+<div class="thumbnail">
+<p><a href="./posts/ojsButton/index.html" class="no-external"></a></p><a href="./posts/ojsButton/index.html" class="no-external">
+<p><img loading="lazy" src="./posts/ojsButton/image.jpg" class="thumbnail-image"></p>
+</a><p><a href="./posts/ojsButton/index.html" class="no-external"></a></p>
+</div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/ojsButton/index.html" class="no-external">ojsButton</a>
+</h3>
+<div class="listing-subtitle">
+<a href="./posts/ojsButton/index.html" class="no-external">and mimics</a>
+</div>
+<div class="listing-categories">
+<div class="listing-category" onclick="window.quartoListingCategory('Y29kZQ=='); return false;">
+code
+</div>
+</div>
+<div class="listing-description">
+<a href="./posts/ojsButton/index.html" class="no-external">
+
+<ul>
+<li>why is button background black? dont know btn-primary fixes it
+<hr></li>
+</ul>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1" data-startfrom="17" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 16;"><span id="cb1-17">nope <span class="op">=</span> <span class="dv">0</span> <span class="op">;</span> <span class="co">// do nothing</span></span>
+<span id="cb1-18"></span>
+<span id="cb1-19"><span class="co">// Cell 1: Create the reactive button instance</span></span>
+<span id="cb1-20">viewof myBtn <span class="op">=</span> (() <span class="kw">=&gt;</span> {</span>
+<span id="cb1-21">  <span class="kw">const</span> …<span class="op"></span><span class="op"></span><span class="fu"></span><span class="st"></span><span class="op"></span></span><span id="cb1-22"><span class="dt"></span><span class="op"></span><span class="kw"></span><span class="op"></span></span><span id="cb1-23"><span class="dt"></span><span class="op"></span><span class="kw"></span><span class="bu"></span><span class="op"></span><span class="fu"></span></span><span id="cb1-24"><span class="op"></span></span><span id="cb1-25"></span><span id="cb1-26"><span class="op"></span><span class="fu"></span><span class="st"></span><span class="op"></span><span class="at"></span><span class="op"></span><span class="st"></span><span class="op"></span><span class="co"></span></span><span id="cb1-27"><span class="cf"></span><span class="op"></span></span><span id="cb1-28"></span><span id="cb1-29"></span><span id="cb1-30"><span class="co"></span></span><span id="cb1-31"><span class="op"></span></span><span id="cb1-32"><span class="kw"></span><span class="op"></span><span class="op"></span><span class="fu"></span><span class="st"></span><span class="op"></span><span class="co"></span></span><span id="cb1-33"></span><span id="cb1-34"><span class="cf"></span></span><span id="cb1-35"><span class="fu"></span><span class="kw"></span><span class="op"></span><span class="at"></span><span class="op"></span><span class="fu"></span><span class="st"></span><span class="op"></span><span class="co"></span></span><span id="cb1-36"></span><span id="cb1-37"><span class="op"></span></span><span id="cb1-38"></span><span id="cb1-39"><span class="co"></span></span><span id="cb1-40"><span class="fu"></span><span class="vs"></span><span class="sc"></span><span class="sc"></span><span class="vs"></span></span></code></pre></div><div class="cell-output cell-output-display"><div><div id="ojs-cell-1-1" data-nodetype="declaration"></div></div></div><div class="cell-output cell-output-display"><div><div id="ojs-cell-1-2" data-nodetype="declaration"></div></div></div><div class="cell-output cell-output-display"><div><div id="ojs-cell-1-3" data-nodetype="declaration"></div></div></div><div class="cell-output cell-output-display"><div><div id="ojs-cell-1-4" data-nodetype="expression"></div></div></div></div><hr></a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/ojsButton/index.html" class="no-external">
+<div class="listing-date">
+Oct 4, 2026
+</div>
+<div class="listing-author">
+PjF
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="2" data-categories="Y29kZQ==" data-listing-date-sort="1791072000000" data-listing-file-modified-sort="1793191923015" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="231">
+<div class="thumbnail">
+<p><a href="./posts/allButtons/index.html" class="no-external"></a></p><a href="./posts/allButtons/index.html" class="no-external">
+<p><img loading="lazy" src="./posts/allButtons/image.jpg" class="thumbnail-image"></p>
+</a><p><a href="./posts/allButtons/index.html" class="no-external"></a></p>
+</div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/allButtons/index.html" class="no-external">allButtons</a>
+</h3>
+<div class="listing-subtitle">
+<a href="./posts/allButtons/index.html" class="no-external">of all sort</a>
+</div>
+<div class="listing-categories">
+<div class="listing-category" onclick="window.quartoListingCategory('Y29kZQ=='); return false;">
+code
+</div>
+</div>
+<div class="listing-description">
+<a href="./posts/allButtons/index.html" class="no-external">this is typical ojs_generated code</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/allButtons/index.html" class="no-external">
+<div class="listing-date">
+Oct 4, 2026
+</div>
+<div class="listing-author">
+PjF
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="3" data-categories="Y29kZQ==" data-listing-date-sort="1791072000000" data-listing-file-modified-sort="1793303383483" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="252">
+<div class="thumbnail">
+<p><a href="./posts/ojsButtonCode/index.html" class="no-external"></a></p><a href="./posts/ojsButtonCode/index.html" class="no-external">
+<p><img loading="lazy" src="./posts/ojsButtonCode/image.jpg" class="thumbnail-image"></p>
+</a><p><a href="./posts/ojsButtonCode/index.html" class="no-external"></a></p>
+</div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/ojsButtonCode/index.html" class="no-external">ojsButtonCode</a>
+</h3>
+<div class="listing-subtitle">
+<a href="./posts/ojsButtonCode/index.html" class="no-external">as html</a>
+</div>
+<div class="listing-categories">
+<div class="listing-category" onclick="window.quartoListingCategory('Y29kZQ=='); return false;">
+code
+</div>
+</div>
+<div class="listing-description">
+<a href="./posts/ojsButtonCode/index.html" class="no-external">Make a native OJS button and capture the generated html code</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/ojsButtonCode/index.html" class="no-external">
+<div class="listing-date">
+Oct 4, 2026
+</div>
+<div class="listing-author">
+PjF
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="4" data-categories="Y29kZQ==" data-listing-date-sort="1791072000000" data-listing-file-modified-sort="1793129392963" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="49">
+<div class="thumbnail">
+<p><a href="./posts/justButton/index.html" class="no-external"></a></p><a href="./posts/justButton/index.html" class="no-external">
+<p><img loading="lazy" src="./posts/justButton/image.jpg" class="thumbnail-image"></p>
+</a><p><a href="./posts/justButton/index.html" class="no-external"></a></p>
+</div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/justButton/index.html" class="no-external">justButton</a>
+</h3>
+<div class="listing-subtitle">
+<a href="./posts/justButton/index.html" class="no-external"></a>
+</div>
+<div class="listing-categories">
+<div class="listing-category" onclick="window.quartoListingCategory('Y29kZQ=='); return false;">
+code
+</div>
+</div>
+<div class="listing-description">
+<a href="./posts/justButton/index.html" class="no-external">
+
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1" data-startfrom="13" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 12;"><span id="cb1-13">viewof btnPrimary <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">button</span>(<span class="fu">html</span><span class="vs">`&lt;span class="btn btn-primary"&gt;Primary Action&lt;/span&gt;`</span>)</span></code></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/justButton/index.html" class="no-external">
+<div class="listing-date">
+Oct 4, 2026
+</div>
+<div class="listing-author">
+PjF
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="5" data-categories="Y29kZQ==" data-listing-date-sort="1791072000000" data-listing-file-modified-sort="1791462943130" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="57">
+<div class="thumbnail">
+<p><a href="./posts/bsButton/index.html" class="no-external"></a></p><a href="./posts/bsButton/index.html" class="no-external">
+<p><img loading="lazy" src="./posts/bsButton/image.jpg" class="thumbnail-image"></p>
+</a><p><a href="./posts/bsButton/index.html" class="no-external"></a></p>
+</div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/bsButton/index.html" class="no-external">bsButton</a>
+</h3>
+<div class="listing-subtitle">
+<a href="./posts/bsButton/index.html" class="no-external">ojs mimic</a>
+</div>
+<div class="listing-categories">
+<div class="listing-category" onclick="window.quartoListingCategory('Y29kZQ=='); return false;">
+code
+</div>
+</div>
+<div class="listing-description">
+<a href="./posts/bsButton/index.html" class="no-external">ToDo: Button Bootstrap Aesthetic, increase value, long press reset</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/bsButton/index.html" class="no-external">
+<div class="listing-date">
+Oct 4, 2026
+</div>
+<div class="listing-author">
+PjF
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="6" data-categories="bmV3cyUyQ2NvZGUlMkNhbmFseXNpcw==" data-listing-date-sort="1791072000000" data-listing-file-modified-sort="1792864053890" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="34">
+<div class="thumbnail">
+<p><a href="./posts/test/index.html" class="no-external"></a></p><a href="./posts/test/index.html" class="no-external">
+<p><img loading="lazy" src="./posts/test/image.jpg" class="thumbnail-image"></p>
+</a><p><a href="./posts/test/index.html" class="no-external"></a></p>
+</div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/test/index.html" class="no-external">Post With Code</a>
+</h3>
+<div class="listing-subtitle">
+<a href="./posts/test/index.html" class="no-external"></a>
+</div>
+<div class="listing-categories">
+<div class="listing-category" onclick="window.quartoListingCategory('bmV3cw=='); return false;">
+news
+</div>
+<div class="listing-category" onclick="window.quartoListingCategory('Y29kZQ=='); return false;">
+code
+</div>
+<div class="listing-category" onclick="window.quartoListingCategory('YW5hbHlzaXM='); return false;">
+analysis
+</div>
+</div>
+<div class="listing-description">
+<a href="./posts/test/index.html" class="no-external">
+<div class="sourceCode cell-code" id="cb1" data-startfrom="9" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 8;"><span id="cb1-9"><span class="co">// Simple JavaScript expression or reactive variable</span></span>
+<span id="cb1-10">data <span class="op">=</span> [</span>
+<span id="cb1-11">  { <span class="dt">name</span><span class="op">:</span> <span class="st">"Alpha"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">10</span> }<span class="op">,</span></span>
+<span id="cb1-12">  { <span class="dt">name</span><span class="op">:</span> <span class="st">"Beta"</span><span class="op">,</span>  <span class="dt">value</span><span class="op">:</span> <span class="dv">25</span> }<span class="op">,</span></span>
+<span id="cb1-13">  { <span class="dt">name</span><span class="op">:</span> <span class="st">"Gamma"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">18</span> }</span>
+<span id="cb1-14">]</span></code></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-1" data-nodetype="declaration">
+
+</div>
+</div>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/test/index.html" class="no-external">
+<div class="listing-date">
+Oct 4, 2026
+</div>
+<div class="listing-author">
+Harlow Malloc
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="7" data-categories="Y29kZQ==" data-listing-date-sort="1791072000000" data-listing-file-modified-sort="1793385851763" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="314">
+<div class="thumbnail">
+<p><a href="./posts/buttonMimic/index.html" class="no-external"></a></p><a href="./posts/buttonMimic/index.html" class="no-external">
+<p><img loading="lazy" src="./posts/buttonMimic/image.jpg" class="thumbnail-image"></p>
+</a><p><a href="./posts/buttonMimic/index.html" class="no-external"></a></p>
+</div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/buttonMimic/index.html" class="no-external">ojsButtonMimicJS</a>
+</h3>
+<div class="listing-subtitle">
+<a href="./posts/buttonMimic/index.html" class="no-external">as JS</a>
+</div>
+<div class="listing-categories">
+<div class="listing-category" onclick="window.quartoListingCategory('Y29kZQ=='); return false;">
+code
+</div>
+</div>
+<div class="listing-description">
+<a href="./posts/buttonMimic/index.html" class="no-external">adjust btn-primary colors</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/buttonMimic/index.html" class="no-external">
+<div class="listing-date">
+Oct 4, 2026
+</div>
+<div class="listing-author">
+PjF
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="8" data-categories="Y29kZQ==" data-listing-date-sort="1791072000000" data-listing-file-modified-sort="1793550715049" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="478">
+<div class="thumbnail">
+<p><a href="./posts/ojsButtonCompare/index.html" class="no-external"></a></p><a href="./posts/ojsButtonCompare/index.html" class="no-external">
+<p><img loading="lazy" src="./posts/ojsButtonCompare/image.jpg" class="thumbnail-image"></p>
+</a><p><a href="./posts/ojsButtonCompare/index.html" class="no-external"></a></p>
+</div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/ojsButtonCompare/index.html" class="no-external">ojsButtonCompare</a>
+</h3>
+<div class="listing-subtitle">
+<a href="./posts/ojsButtonCompare/index.html" class="no-external">as html-code</a>
+</div>
+<div class="listing-categories">
+<div class="listing-category" onclick="window.quartoListingCategory('Y29kZQ=='); return false;">
+code
+</div>
+</div>
+<div class="listing-description">
+<a href="./posts/ojsButtonCompare/index.html" class="no-external">Compare HTML-code from native OJS button vs similiJS object</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/ojsButtonCompare/index.html" class="no-external">
+<div class="listing-date">
+Oct 4, 2026
+</div>
+<div class="listing-author">
+PjF
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="9" data-categories="bmV3cw==" data-listing-date-sort="1790812800000" data-listing-file-modified-sort="1791121468749" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="32">
 <div class="thumbnail">
 <p><a href="./posts/welcome/index.html" class="no-external"></a></p><a href="./posts/welcome/index.html" class="no-external">
 <p class="card-img-top"><img src="posts/welcome/thumbnail.jpg"  class="thumbnail-image card-img"/></p>

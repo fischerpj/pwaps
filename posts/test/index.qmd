@@ -1,0 +1,20 @@
+---
+title: "Post With Code"
+author: "Harlow Malloc"
+date: "2026-10-04"
+categories: [news, code, analysis]
+image: "image.jpg"
+---
+
+```{ojs}
+// Simple JavaScript expression or reactive variable
+data = [
+  { name: "Alpha", value: 10 },
+  { name: "Beta",  value: 25 },
+  { name: "Gamma", value: 18 }
+]
+```
+
+```{ojs}
+viewof x = Inputs.range([0,100])
+```

@@ -1,0 +1,36 @@
+---
+title: "bsButton"
+subtitle: "ojs mimic"
+author: "PjF"
+date: "2026-10-04"
+categories: [code]
+image: "image.jpg"
+---
+
+<hr>
+
+```{=html}
+<div class="single-button-wrapper">
+  <button type="button" class="btn btn-primary">
+    Single Button
+  </button>
+</div>
+```
+
+
+```{ojs}
+//| echo: false
+
+// import the js class definition
+import {bsButton} from "./bsButton.js"
+
+// Cell 1: Create the reactive button instance
+viewof myBtn = new bsButton("Increment")
+
+// Cell 2: Reactive consumer cell (automatically updates on click)
+html`Button has been clicked <b>${myBtn}</b> times.`
+
+```
+
+<hr>
+ToDo: Button Bootstrap Aesthetic, increase value, long press reset

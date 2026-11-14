@@ -6,4 +6,26 @@ categories: [news, code, analysis]
 image: "image.jpg"
 ---
 
-This is a post with executable code.
+> Triple backticks (```) are Markdown's way of saying: 
+> "Everything between these markers is code. Show it literally, don't interpret it."
+
+```
+<code>
+<div id="row_container" class="button-row" style="display: flex; width: 100%; gap: 3px;">
+	<form class="oi-3a86ea">
+		<div class="oi-3a86ea-input">
+			<input type="text" name="text" class="form-control form-control-lg">
+		</div>
+		</form>
+	<form class="oi-3a86ea">
+		<button class="btn btn-warning">Store</button>
+		</form>
+	<form class="oi-3a86ea">
+		<button class="btn btn-info">Clip</button>
+		</form>
+	<form class="oi-3a86ea">
+		<button class="btn btn-success">Help</button>
+		</form>
+	</div>
+</code>
+```

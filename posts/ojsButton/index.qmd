@@ -1,0 +1,44 @@
+---
+title: "ojsButton"
+subtitle: "and mimics"
+author: "PjF"
+date: "2026-10-04"
+categories: [code]
+image: "image.jpg"
+---
+
+### issues
+
+- why is button background black? dont know btn-primary fixes it
+<hr>
+
+```{ojs}
+//| echo: true
+nope = 0 ; // do nothing
+
+// Cell 1: Create the reactive button instance
+viewof myBtn = (() => {
+  const btn = Inputs.button("Refresh", {
+    value: null,
+    reduce: () => Date.now()
+  });
+
+  btn.querySelector("button").className = "btn btn-primary"; // make it Bootstrap
+  return btn;
+})()
+
+// RESTYLE OJS viewof buttons
+restyle = {
+  const AS = viewof myBtn.querySelector('button.btn.btn-quarto'); // select button
+ 
+  if (AS) {
+    queueMicrotask(() => AS.classList.remove("btn-quarto"));  // Remove Quarto styling
+  }
+};
+
+// Cell 2: Reactive consumer cell (automatically updates on click)
+html`Button has been clicked <b>${myBtn}</b> times.`
+
+```
+
+<hr>

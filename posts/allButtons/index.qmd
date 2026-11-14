@@ -1,0 +1,116 @@
+---
+title: "allButtons"
+subtitle: "of all sort"
+author: "PjF"
+date: "2026-10-04"
+categories: [code]
+image: "image.jpg"
+---
+
+<hr>
+
+1. button
+2. ojs
+3. bootstrap
+
+```{=html}
+<div class="single-button-wrapper">
+  <button type="button">
+    classLess
+  </button>
+</div>
+
+<hr>
+<div class="single-button-wrapper">
+  <button type="button" class="btn btn-primary">
+    classBs
+  </button>
+</div>
+```
+
+<hr>
+
+```
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb1" data-startfrom="37" data-source-offset="-48"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 36;"><span id="cb1-37"><a href="http://localhost:8787/p/8f9a3962/posts/allButtons/#cb1-37" aria-hidden="true" tabindex="-1" data-original-href="http://localhost:8787/p/8f9a3962/posts/allButtons/index.html#cb1-37"></a><span>viewof myBtn </span><span class="op">=</span><span> Inputs</span><span class="op">.</span><span class="fu">button</span><span>(</span><span class="st">"Refresh_OJS"</span><span class="op">,</span><span> {</span><span class="dt">value</span><span class="op">:</span><span> </span><span class="kw">null</span><span class="op">,</span><span> </span><span class="dt">reduce</span><span class="op">:</span><span> () </span><span class="kw">=&gt;</span><span> </span><span class="bu">Date</span><span class="op">.</span><span class="fu">now</span><span>()})</span></span>
+<span id="cb1-38"><a href="http://localhost:8787/p/8f9a3962/posts/allButtons/#cb1-38" aria-hidden="true" tabindex="-1" data-original-href="http://localhost:8787/p/8f9a3962/posts/allButtons/index.html#cb1-38"></a></span>
+<span id="cb1-39"><a href="http://localhost:8787/p/8f9a3962/posts/allButtons/#cb1-39" aria-hidden="true" tabindex="-1" data-original-href="http://localhost:8787/p/8f9a3962/posts/allButtons/index.html#cb1-39"></a><span class="co">// Cell 2: Reactive consumer cell (automatically updates on click)</span></span>
+<span id="cb1-40"><a href="http://localhost:8787/p/8f9a3962/posts/allButtons/#cb1-40" aria-hidden="true" tabindex="-1" data-original-href="http://localhost:8787/p/8f9a3962/posts/allButtons/index.html#cb1-40"></a><span class="fu">html</span><span class="vs">`Button has been clicked &lt;b&gt;</span><span class="sc">${</span><span>myBtn</span><span class="sc">}</span><span class="vs">&lt;/b&gt; times.`</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-1" data-nodetype="declaration">
+
+<div class="ojs-in-a-box-waiting-for-module-import observablehq">
+<form class="oi-3a86ea">
+  <button class="btn btn-quarto">Refresh_OJS</button>
+</form>
+</div>
+
+<div class="quarto-ojs-hide ojs-in-a-box-waiting-for-module-import observablehq">
+  <span class="observablehq--inspect quarto-ojs-hide">
+  <span class="observablehq--cellname">myBtn = </span>
+  <span class="observablehq--number">1793191571757</span></span>
+  </div></div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-2" data-nodetype="expression">
+
+<div class="ojs-in-a-box-waiting-for-module-import observablehq"><span>Button has been clicked <b>1793191571757</b> times.</span></div></div>
+</div>
+</div>
+</div>
+```
+
+```{ojs}
+//| echo: false
+
+// Cell 1: Create the reactive button instance
+viewof myBtn = Inputs.button("Refresh_OJS", {value: null, reduce: () => Date.now()})
+
+// Cell 2: Reactive consumer cell (automatically updates on click)
+html`Button has been clicked <b>${myBtn}</b> times.`
+
+```
+
+<hr>
+this is typical ojs_generated code
+
+```
+<div id="row_container" class="button-row" style="display: flex; width: 100%; gap: 3px;">
+	<form class="oi-3a86ea">
+		<div class="oi-3a86ea-input">
+			<input type="text" name="text" class="form-control form-control-lg">
+		</div>
+		</form>
+	<form class="oi-3a86ea">
+		<button class="btn btn-warning">Store</button>
+		</form>
+	<form class="oi-3a86ea">
+		<button class="btn btn-info">Clip</button>
+		</form>
+	<form class="oi-3a86ea">
+		<button class="btn btn-success">Help</button>
+		</form>
+	</div>
+```
+
+```{=html}
+<div id="row_container" class="button-row" style="display: flex; width: 100%; gap: 3px;">
+	<form class="oi-3a86ea">
+		<div class="oi-3a86ea-input">
+			<input type="text" name="text" class="form-control form-control-lg">
+		</div>
+		</form>
+	<form class="oi-3a86ea">
+		<button class="btn btn-warning">Store</button>
+		</form>
+	<form class="oi-3a86ea">
+		<button class="btn btn-info">Clip</button>
+		</form>
+	<form class="oi-3a86ea">
+		<button class="btn btn-success">Help</button>
+		</form>
+	</div>
+```

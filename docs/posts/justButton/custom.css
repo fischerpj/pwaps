@@ -1,0 +1,65 @@
+/* 1. Reset margin/padding on the OJS-generated form element */
+form {
+  margin: 0;
+  padding: 0;
+  display: inline-block;
+}
+
+/* 2. Target the OJS-generated <button> inside the <form> */
+form button .btn.btn-quarto {
+  /* Inherit Bootstrap button base layout */
+  display: inline-block;
+  font-family: inherit;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  padding: 0.375rem 0.75rem;
+  font-size: 2rem;
+  border-radius: 0.375rem;
+  
+  /* Use Bootstrap CSS variables for colors & transitions */
+  color: var(--bs-btn-color, #fff);
+  background-color: var(--bs-btn-bg, #0d6efd);
+  border: 1px solid var(--bs-btn-border-color, #0d6efd);
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, 
+              border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+/* 3. Hover and Focus States */
+form button:hover .btn.btn-quarto {
+  background-color: var(--bs-btn-hover-bg, #0b5ed7);
+  border-color: var(--bs-btn-hover-border-color, #0a58ca);
+  color: var(--bs-btn-hover-color, #fff);
+}
+
+form button:focus .btn.btn-quarto {
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* --------------------------------------------------
+   VARIANT CLASSES (Optional for multiple button types)
+   -------------------------------------------------- */
+.bs-btn-success form button {
+  background-color: #198754;
+  border-color: #198754;
+  color: #fff;
+}
+.bs-btn-success form button:hover {
+  background-color: #157347;
+  border-color: #146c43;
+}
+
+.bs-btn-danger form button {
+  background-color: #dc3545;
+  border-color: #dc3545;
+  color: #fff;
+}
+.bs-btn-danger form button:hover {
+  background-color: #bb2d3b;
+  border-color: #b02a37;
+}
