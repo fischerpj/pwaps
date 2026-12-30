@@ -1,6 +1,6 @@
 ---
-title: "allButtons"
-subtitle: "of all sort"
+title: "Alt Buttons Making"
+subtitle: "various methods, various syles"
 author: "PjF"
 date: "2026-10-04"
 categories: [code]

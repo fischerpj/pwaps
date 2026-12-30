@@ -1,46 +1,87 @@
 // bsButton: Bootstrap-styled button, OJS-compatible
 export class bsButton {
   constructor(options = {}) {
+    const safeOptions = options && typeof options === "object" ? options : {};
+
     this.options = {
       label: "Click",
       variant: "primary",   // Bootstrap variant: primary, secondary, danger, etc.
       size: undefined,      // "sm" | "lg"
-      value: null,          // payload emitted on click
+      value: null,          // payload emitted on click (null => fresh timestamp per click)
       disabled: false,
-      ...options
+      className: "",        // optional extra classes
+      ...safeOptions
     };
+
+    this._lastEmittedValue = this.options.value;
 
     // Root is the actual <button> element (OJS likes this)
     this.root = document.createElement("button");
     this.root.type = "button";
-    this.root.className = `btn btn-${this.options.variant}`;
 
-    if (this.options.size === "sm") this.root.classList.add("btn-sm");
-    if (this.options.size === "lg") this.root.classList.add("btn-lg");
-
-    this.root.textContent = this.options.label;
-    this.root.disabled = this.options.disabled;
+    this._applyClasses();
+    this.setLabel(this.options.label);
+    this.setDisabled(this.options.disabled);
 
     // OJS requirement: dispatch "input" when clicked
     this.root.addEventListener("click", () => {
       this._emit();
     });
 
-    // OJS requirement: expose .value
+    // OJS requirement: expose .value (and allow setting without losing reactivity)
     Object.defineProperty(this.root, "value", {
-      get: () => this.options.value
+      configurable: true,
+      get: () => this._lastEmittedValue,
+      set: (nextValue) => {
+        this.options.value = nextValue;
+        this._lastEmittedValue = nextValue;
+      }
     });
+  }
+
+  _applyClasses() {
+    const classes = ["btn"];
+
+    const variant = String(this.options.variant || "primary").trim();
+    if (variant) {
+      classes.push(`btn-${variant}`);
+    }
+
+    if (this.options.size === "sm") classes.push("btn-sm");
+    if (this.options.size === "lg") classes.push("btn-lg");
+
+    if (this.options.className) {
+      classes.push(...String(this.options.className).trim().split(/\s+/));
+    }
+
+    this.root.className = classes.filter(Boolean).join(" ");
   }
 
   /**
    * Emit an OJS "input" event with the configured value.
    */
   _emit() {
-    // Update internal value (timestamp default if null)
-    this.options.value = this.options.value ?? { clickedAt: Date.now() };
+    this._lastEmittedValue =
+      this.options.value === null || this.options.value === undefined
+        ? { clickedAt: Date.now() }
+        : this.options.value;
 
-    // Trigger OJS reactivity
     this.root.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+
+  setLabel(label) {
+    this.options.label = String(label ?? "");
+    this.root.textContent = this.options.label;
+  }
+
+  setDisabled(disabled) {
+    this.options.disabled = Boolean(disabled);
+    this.root.disabled = this.options.disabled;
+  }
+
+  setVariant(variant) {
+    this.options.variant = variant;
+    this._applyClasses();
   }
 
   /**

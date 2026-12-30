@@ -9,7 +9,7 @@
 <meta name="author" content="PjF">
 <meta name="dcterms.date" content="2026-10-04">
 
-<title>bsButton – pwaps</title>
+<title>bootstrap styled Buttons – pwaps</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -151,8 +151,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default page-columns page-full">
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
-      <h1 class="title">bsButton</h1>
-            <p class="subtitle lead">ojs mimic</p>
+      <h1 class="title">bootstrap styled Buttons</h1>
+            <p class="subtitle lead">plus ojs mimic</p>
                                 <div class="quarto-categories">
                 <div class="quarto-category">code</div>
               </div>
@@ -194,17 +194,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <hr>
 <div class="single-button-wrapper">
   <button type="button" class="btn btn-primary">
-    Single Button
+    HTML Button, bootstrap style, no reactivity
   </button>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code hidden" id="cb1" data-startfrom="25" data-source-offset="-35"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 24;"><span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {bsButton} <span class="im">from</span> <span class="st">"./bsButton.js"</span></span>
+<div class="sourceCode cell-code hidden" id="cb1" data-startfrom="25" data-source-offset="-35"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 24;"><span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {bsButton<span class="op">,</span> bsButtonLegacy} <span class="im">from</span> <span class="st">"./bsButton.js"</span></span>
 <span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="co">// Cell 1: Create the reactive button instance</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>viewof myBtn <span class="op">=</span> <span class="kw">new</span> <span class="fu">bsButton</span>(<span class="st">"Increment"</span>)</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="co">// Cell 2: Reactive consumer cell (automatically updates on click)</span></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`Button has been clicked &lt;b&gt;</span><span class="sc">${</span>myBtn<span class="sc">}</span><span class="vs">&lt;/b&gt; times.`</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>viewof myBtn <span class="op">=</span> <span class="kw">new</span> <span class="fu">bsButton</span>({ <span class="dt">label</span><span class="op">:</span> <span class="st">"native OJS instance of custom js_Object_Class having bootstrap property and Reactivity"</span><span class="op">,</span> <span class="dt">variant</span><span class="op">:</span> <span class="st">"success"</span><span class="op">,</span> <span class="dt">size</span><span class="op">:</span> <span class="st">"sm"</span> })<span class="op">.</span><span class="fu">node</span>()</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="co">// Cell 2: Reactive consumer cell (automatically updates on click)</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`Button has been &lt;b&gt;</span><span class="sc">${</span><span class="bu">JSON</span><span class="op">.</span><span class="fu">stringify</span>(myBtn)<span class="sc">}</span><span class="vs">&lt;/b&gt; times.`</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
 <div id="ojs-cell-1-1" data-nodetype="declaration">
@@ -234,7 +233,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </main> <!-- /main -->
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IlxuLy8gaW1wb3J0IHRoZSBqcyBjbGFzcyBkZWZpbml0aW9uXG5pbXBvcnQge2JzQnV0dG9ufSBmcm9tIFwiLi9ic0J1dHRvbi5qc1wiXG5cbi8vIENlbGwgMTogQ3JlYXRlIHRoZSByZWFjdGl2ZSBidXR0b24gaW5zdGFuY2VcbnZpZXdvZiBteUJ0biA9IG5ldyBic0J1dHRvbihcIkluY3JlbWVudFwiKVxuXG4vLyBDZWxsIDI6IFJlYWN0aXZlIGNvbnN1bWVyIGNlbGwgKGF1dG9tYXRpY2FsbHkgdXBkYXRlcyBvbiBjbGljaylcbmh0bWxgQnV0dG9uIGhhcyBiZWVuIGNsaWNrZWQgPGI+JHtteUJ0bn08L2I+IHRpbWVzLmBcblxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdteUJ0bicpIn1dfQ==
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IlxuLy8gaW1wb3J0IHRoZSBqcyBjbGFzcyBkZWZpbml0aW9uXG5pbXBvcnQge2JzQnV0dG9uLCBic0J1dHRvbkxlZ2FjeX0gZnJvbSBcIi4vYnNCdXR0b24uanNcIlxuXG52aWV3b2YgbXlCdG4gPSBuZXcgYnNCdXR0b24oeyBsYWJlbDogXCJuYXRpdmUgT0pTIGluc3RhbmNlIG9mIGN1c3RvbSBqc19PYmplY3RfQ2xhc3MgaGF2aW5nIGJvb3RzdHJhcCBwcm9wZXJ0eSBhbmQgUmVhY3Rpdml0eVwiLCB2YXJpYW50OiBcInN1Y2Nlc3NcIiwgc2l6ZTogXCJzbVwiIH0pLm5vZGUoKVxuXG4vLyBDZWxsIDI6IFJlYWN0aXZlIGNvbnN1bWVyIGNlbGwgKGF1dG9tYXRpY2FsbHkgdXBkYXRlcyBvbiBjbGljaylcbmh0bWxgQnV0dG9uIGhhcyBiZWVuIDxiPiR7SlNPTi5zdHJpbmdpZnkobXlCdG4pfTwvYj4gdGltZXMuYFxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdteUJ0bicpIn1dfQ==
 </script>
 <script type="module">
 if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }

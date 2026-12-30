@@ -1,6 +1,6 @@
 ---
-title: "ojsButton"
-subtitle: "and mimics"
+title: "OJS button restyling"
+subtitle: "+boostrap, -quarto"
 author: "PjF"
 date: "2026-10-04"
 categories: [code]

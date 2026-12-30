@@ -2,9 +2,9 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/makeButtons/index.html",
       "/posts/post-with-code/index.html",
       "/posts/ojsButton/index.html",
-      "/posts/allButtons/index.html",
       "/posts/ojsButtonCode/index.html",
       "/posts/justButton/index.html",
       "/posts/bsButton/index.html",

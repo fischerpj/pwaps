@@ -1,6 +1,6 @@
 ---
-title: "bsButton"
-subtitle: "ojs mimic"
+title: "bootstrap styled Buttons"
+subtitle: "plus ojs mimic"
 author: "PjF"
 date: "2026-10-04"
 categories: [code]
@@ -12,7 +12,7 @@ image: "image.jpg"
 ```{=html}
 <div class="single-button-wrapper">
   <button type="button" class="btn btn-primary">
-    Single Button
+    HTML Button, bootstrap style, no reactivity
   </button>
 </div>
 ```
@@ -22,14 +22,12 @@ image: "image.jpg"
 //| echo: false
 
 // import the js class definition
-import {bsButton} from "./bsButton.js"
+import {bsButton, bsButtonLegacy} from "./bsButton.js"
 
-// Cell 1: Create the reactive button instance
-viewof myBtn = new bsButton("Increment")
+viewof myBtn = new bsButton({ label: "native OJS instance of custom js_Object_Class having bootstrap property and Reactivity", variant: "success", size: "sm" }).node()
 
 // Cell 2: Reactive consumer cell (automatically updates on click)
-html`Button has been clicked <b>${myBtn}</b> times.`
-
+html`Button has been <b>${JSON.stringify(myBtn)}</b> times.`
 ```
 
 <hr>
